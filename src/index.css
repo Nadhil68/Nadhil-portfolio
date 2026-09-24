@@ -1,0 +1,209 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Syne', sans-serif;
+    --font-sans: 'Plus Jakarta Sans', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+
+    /* Theme: Charcoal (Default) */
+    --color-canvas: #08080a;
+    --color-canvas-rgb: 8, 8, 10;
+    --color-surface-glass: rgba(14, 14, 18, 0.78);
+    --color-surface-card: rgba(16, 16, 22, 0.72);
+    --color-border-subtle: rgba(255, 255, 255, 0.06);
+    --color-border-default: rgba(255, 255, 255, 0.08);
+    --color-border-hover: rgba(255, 255, 255, 0.22);
+    --color-navbar-bg: rgba(8, 8, 10, 0.85);
+    --color-navbar-border: rgba(255, 255, 255, 0.10);
+    --color-accent: #fbbf24;
+    --color-accent-subtle: rgba(251, 191, 36, 0.10);
+    --color-ambient-glow: rgba(251, 191, 36, 0.04);
+    --color-noise-opacity: 0.035;
+  }
+
+  [data-theme="navy"] {
+    /* Theme: Deep Ink Navy Variant */
+    --color-canvas: #050814;
+    --color-canvas-rgb: 5, 8, 20;
+    --color-surface-glass: rgba(8, 15, 34, 0.82);
+    --color-surface-card: rgba(9, 17, 40, 0.75);
+    --color-border-subtle: rgba(56, 189, 248, 0.08);
+    --color-border-default: rgba(56, 189, 248, 0.14);
+    --color-border-hover: rgba(56, 189, 248, 0.32);
+    --color-navbar-bg: rgba(5, 8, 20, 0.88);
+    --color-navbar-border: rgba(56, 189, 248, 0.18);
+    --color-accent: #38bdf8;
+    --color-accent-subtle: rgba(56, 189, 248, 0.12);
+    --color-ambient-glow: rgba(56, 189, 248, 0.07);
+    --color-noise-opacity: 0.05;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--color-canvas);
+    color: #e2e8f0;
+    overflow-x: hidden;
+    transition: background-color 0.5s cubic-bezier(0.16, 1, 0.3, 1), color 0.5s ease;
+  }
+
+  /* Deep ink oceanic gradient background aura */
+  [data-theme="navy"] body {
+    background-color: #050814;
+    background-image: 
+      radial-gradient(ellipse 90% 60% at 50% -15%, rgba(14, 45, 95, 0.30), transparent 70%),
+      radial-gradient(ellipse 70% 50% at 85% 65%, rgba(10, 32, 74, 0.22), transparent 60%),
+      radial-gradient(ellipse 60% 40% at 15% 85%, rgba(16, 26, 60, 0.25), transparent 60%);
+    background-attachment: fixed;
+  }
+
+  /* Dark charcoal obsidian gradient background aura */
+  body:not([data-theme="navy"]),
+  [data-theme="charcoal"] body {
+    background-color: #08080a;
+    background-image: 
+      radial-gradient(ellipse 90% 60% at 50% -15%, rgba(35, 30, 20, 0.14), transparent 70%),
+      radial-gradient(ellipse 70% 50% at 85% 65%, rgba(26, 26, 32, 0.35), transparent 60%),
+      radial-gradient(ellipse 60% 40% at 15% 85%, rgba(20, 20, 25, 0.30), transparent 60%);
+    background-attachment: fixed;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono);
+  }
+}
+
+/* Deep Ink Theme: Adaptive Glassmorphism & UI Consistency */
+[data-theme="navy"] .bg-zinc-950,
+[data-theme="navy"] .bg-zinc-950\/80,
+[data-theme="navy"] .bg-zinc-950\/90,
+[data-theme="navy"] .bg-zinc-950\/95,
+[data-theme="navy"] .bg-zinc-950\/60,
+[data-theme="navy"] .bg-zinc-950\/70,
+[data-theme="navy"] .bg-zinc-950\/50 {
+  background-color: rgba(7, 14, 34, 0.82) !important;
+}
+
+[data-theme="navy"] .bg-zinc-900,
+[data-theme="navy"] .bg-zinc-900\/80,
+[data-theme="navy"] .bg-zinc-900\/90,
+[data-theme="navy"] .bg-zinc-900\/60,
+[data-theme="navy"] .bg-zinc-900\/50 {
+  background-color: rgba(11, 20, 48, 0.75) !important;
+}
+
+[data-theme="navy"] .border-white\/\[0\.05\],
+[data-theme="navy"] .border-white\/\[0\.06\],
+[data-theme="navy"] .border-white\/\[0\.08\],
+[data-theme="navy"] .border-white\/10 {
+  border-color: rgba(56, 189, 248, 0.14) !important;
+}
+
+[data-theme="navy"] .border-white\/20,
+[data-theme="navy"] .border-white\/15 {
+  border-color: rgba(56, 189, 248, 0.25) !important;
+}
+
+[data-theme="navy"] .hover\:border-white\/20:hover {
+  border-color: rgba(56, 189, 248, 0.35) !important;
+}
+
+[data-theme="navy"] .text-zinc-400 {
+  color: #94a3b8;
+}
+
+[data-theme="navy"] .text-zinc-500 {
+  color: #64748b;
+}
+
+[data-theme="navy"] .text-zinc-600 {
+  color: #475569;
+}
+
+/* Custom scrollbar for modern dark feel with theme transitions */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-canvas);
+  transition: background-color 0.5s ease;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #27272a;
+  border-radius: 3px;
+}
+
+[data-theme="navy"] ::-webkit-scrollbar-thumb {
+  background: #1e293b;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3f3f46;
+}
+
+[data-theme="navy"] ::-webkit-scrollbar-thumb:hover {
+  background: #334155;
+}
+
+/* Hide scrollbar for clean horizontal scrolls where needed */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Dynamic Noise overlay */
+.bg-noise {
+  background-image: radial-gradient(rgba(255, 255, 255, var(--color-noise-opacity)) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+/* ==========================================================================
+   RESUME: TIMES NEW ROMAN TYPOGRAPHY ENFORCEMENT
+   Ensures the resume document and all descendant elements strictly use
+   Times New Roman (overriding any global sans/display rules).
+   ========================================================================== */
+.resume-sheet,
+.resume-sheet * {
+  font-family: 'Times New Roman', Times, 'Tinos', 'Liberation Serif', serif !important;
+}
+
+@media print {
+  body {
+    background: white !important;
+    color: black !important;
+  }
+
+  body * {
+    visibility: hidden;
+  }
+
+  .resume-sheet,
+  .resume-sheet * {
+    visibility: visible !important;
+    font-family: 'Times New Roman', Times, 'Tinos', 'Liberation Serif', serif !important;
+  }
+
+  .resume-sheet {
+    position: fixed !important;
+    left: 0 !important;
+    top: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 12mm 16mm !important;
+    box-shadow: none !important;
+    border: none !important;
+    border-radius: 0 !important;
+    background: white !important;
+    color: black !important;
+  }
+}
