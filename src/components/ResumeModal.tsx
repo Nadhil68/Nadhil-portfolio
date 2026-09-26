@@ -9,6 +9,9 @@ interface ResumeModalProps {
   onClose: () => void;
 }
 
+const RESUME_FILE = 'Nadhil R.pdf';
+const RESUME_PDF_PATH = '/Nadhil%20R.pdf';
+
 export default function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
   const [copied, setCopied] = useState<string | null>(null);
   const printableRef = useRef<HTMLDivElement>(null);
@@ -83,10 +86,10 @@ export default function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
               <div className="flex items-center gap-2">
                 {/* Direct Download Button */}
                 <a
-                  href="/Nadhil_R_Resume.pdf"
-                  download="Nadhil_R_Resume.pdf"
-                  onClick={() => downloadResumePdf('Nadhil_R_Resume.pdf')}
-                  className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-amber-400 text-zinc-950 font-mono text-xs font-bold uppercase tracking-wider hover:bg-amber-300 transition-colors shadow-lg shadow-amber-950/40"
+                  href={RESUME_PDF_PATH}
+                  download={RESUME_FILE}
+                  onClick={() => downloadResumePdf(RESUME_FILE)}
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-amber-400 text-zinc-950 font-mono text-xs font-bold uppercase tracking-wider hover:bg-amber-300 transition-colors"
                 >
                   <Download className="w-4 h-4" />
                   <span>Download PDF</span>
@@ -314,8 +317,8 @@ export default function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
                 </div>
                 <div className="flex items-center gap-3">
                   <a
-                    href="/Nadhil_R_Resume.pdf"
-                    download="Nadhil_R_Resume.pdf"
+                    href={RESUME_PDF_PATH}
+                    download={RESUME_FILE}
                     className="text-amber-400 hover:underline font-bold flex items-center gap-1.5"
                   >
                     <Download className="w-3.5 h-3.5" />
